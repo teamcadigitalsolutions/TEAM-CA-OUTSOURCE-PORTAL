@@ -96,8 +96,14 @@ export default function LabsSetupPage() {
       }),
     });
     if (!res.ok) {
-      const b = (await res.json().catch(() => ({}))) as { error?: string };
-      setError(b.error || "Failed to save lab");
+      const b = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        details?: Record<string, string[]>;
+      };
+      const detailMsg = b.details
+        ? Object.values(b.details).flat().join(" ")
+        : "";
+      setError(detailMsg || b.error || "Failed to save lab");
       return;
     }
     setMsg(`Lab saved! Branded login URL: https://clientportal.teamca.in/${slug}`);

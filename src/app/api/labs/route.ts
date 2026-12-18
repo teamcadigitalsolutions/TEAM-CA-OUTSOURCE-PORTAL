@@ -26,7 +26,7 @@ const labSchema = z.object({
     .toLowerCase()
     .min(2)
     .max(50)
-    .regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens."),
+    .regex(/^[a-z0-9_-]+$/, "Slug must contain only lowercase letters, numbers, hyphens, or underscores."),
   name: z.string().trim().min(2).max(160),
   tagline: z.string().trim().max(240).optional().nullable(),
   logo_data_url: z.string().max(400_000).optional().nullable(),
