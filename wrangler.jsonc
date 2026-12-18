@@ -1,0 +1,70 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "teamca-client-portal",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "teamca-portal-db-dev",
+      "database_id": "REPLACE_WITH_DEV_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2_BUCKET",
+      "bucket_name": "teamca-portal-files-dev"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV_CACHE",
+      "id": "REPLACE_WITH_DEV_KV_NAMESPACE_ID"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "development",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000"
+  },
+  "env": {
+    "production": {
+      "name": "teamca-client-portal-prod",
+      "routes": [
+        {
+          "pattern": "clientportal.teamca.in",
+          "custom_domain": true
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "teamca-portal-db",
+          "database_id": "REPLACE_WITH_PROD_D1_DATABASE_ID",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "R2_BUCKET",
+          "bucket_name": "teamca-portal-files"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "KV_CACHE",
+          "id": "REPLACE_WITH_PROD_KV_NAMESPACE_ID"
+        }
+      ],
+      "vars": {
+        "APP_ENV": "production",
+        "NEXT_PUBLIC_APP_URL": "https://clientportal.teamca.in"
+      }
+    }
+  }
+}
