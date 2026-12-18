@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "teamca-client-portal",
+  "name": "team-ca-outsource-portal",
   "compatibility_date": "2025-03-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -12,20 +12,14 @@
     {
       "binding": "DB",
       "database_name": "teamca-portal-db-dev",
-      "database_id": "REPLACE_WITH_DEV_D1_DATABASE_ID",
+      "database_id": "1fd81a28-9611-4313-9252-d70a8a254e71",
       "migrations_dir": "migrations"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "R2_BUCKET",
-      "bucket_name": "teamca-portal-files-dev"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "KV_CACHE",
-      "id": "REPLACE_WITH_DEV_KV_NAMESPACE_ID"
+      "id": "63ad7b32bcf64cc1ba5a9e89fcf15c6e"
     }
   ],
   "vars": {
@@ -34,7 +28,7 @@
   },
   "env": {
     "production": {
-      "name": "teamca-client-portal-prod",
+      "name": "team-ca-outsource-portal",
       "routes": [
         {
           "pattern": "clientportal.teamca.in",
@@ -45,25 +39,24 @@
         {
           "binding": "DB",
           "database_name": "teamca-portal-db",
-          "database_id": "REPLACE_WITH_PROD_D1_DATABASE_ID",
+          "database_id": "1fd81a28-9611-4313-9252-d70a8a254e71",
           "migrations_dir": "migrations"
-        }
-      ],
-      "r2_buckets": [
-        {
-          "binding": "R2_BUCKET",
-          "bucket_name": "teamca-portal-files"
         }
       ],
       "kv_namespaces": [
         {
           "binding": "KV_CACHE",
-          "id": "REPLACE_WITH_PROD_KV_NAMESPACE_ID"
+          "id": "63ad7b32bcf64cc1ba5a9e89fcf15c6e"
         }
       ],
       "vars": {
         "APP_ENV": "production",
-        "NEXT_PUBLIC_APP_URL": "https://clientportal.teamca.in"
+        "NEXT_PUBLIC_APP_URL": "https://clientportal.teamca.in",
+        "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsuY2xpZW50cG9ydGFsLnRlYW1jYS5pbiQ",
+        "NEXT_PUBLIC_CLERK_SIGN_IN_URL": "/sign-in",
+        "NEXT_PUBLIC_CLERK_SIGN_UP_URL": "/sign-up",
+        "NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL": "/dashboard",
+        "NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL": "/dashboard"
       }
     }
   }
