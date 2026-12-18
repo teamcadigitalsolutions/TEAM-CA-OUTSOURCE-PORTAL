@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { CheckCircle2, FileUp, Sparkles } from "lucide-react";
 
@@ -30,9 +31,12 @@ async function embedDataUrlImage(pdfDoc: PDFDocument, dataUrl: string) {
   return pdfDoc.embedJpg(bytes);
 }
 
-export default function LetterheadToolPage() {
+function LetterheadToolInner() {
+  const searchParams = useSearchParams();
+  const initialTemplateId = searchParams.get("template") || "";
+
   const [templates, setTemplates] = useState<LetterheadTemplate[]>([]);
-  const [selectedId, setSelectedId] = useState("");
+  const [selectedId, setSelectedId] = useState(initialTemplateId);
   const [files, setFiles] = useState<File[]>([]);
   const [processing, setProcessing] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -44,10 +48,14 @@ export default function LetterheadToolPage() {
       .then((data: { templates?: LetterheadTemplate[] }) => {
         const list = data.templates ?? [];
         setTemplates(list);
-        if (list.length > 0) setSelectedId(list[0].id);
+        if (initialTemplateId && list.some((t) => t.id === initialTemplateId)) {
+          setSelectedId(initialTemplateId);
+        } else if (list.length > 0) {
+          setSelectedId(list[0].id);
+        }
       })
       .catch(() => {});
-  }, []);
+  }, [initialTemplateId]);
 
   const selectedTemplate = templates.find((t) => t.id === selectedId) ?? null;
 
@@ -272,5 +280,13 @@ export default function LetterheadToolPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function LetterheadToolPage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-sm text-slate-500">Loading PDF tool...</div>}>
+      <LetterheadToolInner />
+    </Suspense>
   );
 }
