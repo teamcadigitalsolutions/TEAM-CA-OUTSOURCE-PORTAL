@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { Show } from "@clerk/nextjs";
 import { ArrowRight, Building2, FileLock2, FolderKanban, ShieldCheck } from "lucide-react";
 
 export default function HomePage() {
@@ -16,28 +17,30 @@ export default function HomePage() {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <SignedOut>
-            <Link
-              href="/sign-in"
-              className="rounded-lg bg-white/15 px-4 py-2 text-sm font-medium backdrop-blur transition hover:bg-white/25"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/sign-up"
-              className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#004d8a] shadow transition hover:bg-blue-50"
-            >
-              Get Started
-            </Link>
-          </SignedOut>
-          <SignedIn>
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#004d8a] shadow transition hover:bg-blue-50"
-            >
-              Open Portal <ArrowRight className="h-4 w-4" />
-            </Link>
-          </SignedIn>
+          <Suspense fallback={null}>
+            <Show when="signed-out">
+              <Link
+                href="/sign-in"
+                className="rounded-lg bg-white/15 px-4 py-2 text-sm font-medium backdrop-blur transition hover:bg-white/25"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/sign-up"
+                className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#004d8a] shadow transition hover:bg-blue-50"
+              >
+                Get Started
+              </Link>
+            </Show>
+            <Show when="signed-in">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#004d8a] shadow transition hover:bg-blue-50"
+              >
+                Open Portal <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Show>
+          </Suspense>
         </div>
       </header>
 
@@ -55,22 +58,24 @@ export default function HomePage() {
             global edge delivery.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <SignedOut>
-              <Link
-                href="/sign-in"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#004d8a] shadow-lg transition hover:bg-blue-50"
-              >
-                Sign In to Portal <ArrowRight className="h-4 w-4" />
-              </Link>
-            </SignedOut>
-            <SignedIn>
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#004d8a] shadow-lg transition hover:bg-blue-50"
-              >
-                Go to Dashboard <ArrowRight className="h-4 w-4" />
-              </Link>
-            </SignedIn>
+            <Suspense fallback={null}>
+              <Show when="signed-out">
+                <Link
+                  href="/sign-in"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#004d8a] shadow-lg transition hover:bg-blue-50"
+                >
+                  Sign In to Portal <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Show>
+              <Show when="signed-in">
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#004d8a] shadow-lg transition hover:bg-blue-50"
+                >
+                  Go to Dashboard <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Show>
+            </Suspense>
           </div>
         </div>
 
