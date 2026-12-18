@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PDF Letterhead Overlay — TeamCA DIGITAL SOLUTIONS</title>
+  <link rel="icon" type="image/png" href="IMG/TeamCA_Logo_Final.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --brand: #0b78d0; /* Green tone for Varsha Health Care */
+      --brand-dark: #095c9c;
+      --bg: #f3f6fb;
+      --text: #222;
+      --muted: #666;
+      --card-bg: #fff;
+      --radius: 12px;
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI",Tahoma,sans-serif; }
+    body {
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header {
+      background:var(--brand);
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:14px 20px;
+      flex-wrap:wrap;
+      box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    header .left { display:flex; align-items:center; gap:10px; }
+    header img { height:42px; background:white; border-radius:6px; padding:4px; }
+    header h1 { font-size:1.2rem; font-weight:600; }
+    header .right { display:flex; gap:10px; margin-top:8px; }
+    header button {
+      display:flex; align-items:center; gap:6px;
+      padding:8px 14px; border-radius:6px; border:none;
+      cursor:pointer; font-size:0.9rem; font-weight:500;
+      transition:background 0.3s,transform 0.2s;
+    }
+    header button:hover { transform:translateY(-2px); }
+    header .ghost { background:white; color:var(--brand); border:1px solid #dce3ef; }
+    header .ghost:hover { background:var(--bg); }
+    .logout-btn:hover { background:red!important; color:white!important; border-color:red!important; }
+
+    .container {
+      max-width:950px;
+      margin:30px auto;
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);
+      padding:30px 25px;
+      animation:fadeIn 0.7s ease;
+    }
+
+    .container h2 { color:var(--brand); font-size:1.2rem; margin-bottom:15px; }
+    label { font-weight:600; font-size:0.9rem; display:block; margin-top:14px; margin-bottom:5px; }
+    input[type="file"] { padding:9px; border:1px solid #ccd6e0; border-radius:6px; font-size:0.9rem; width:100%; }
+
+    .pdf-settings {
+      border:1px solid #e0e6ef;
+      background:#f9fbff;
+      padding:14px;
+      border-radius:10px;
+      margin-top:15px;
+    }
+
+    .pdf-settings h3 {
+      font-size:1rem;
+      color:var(--brand);
+      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    button#processBtn {
+      margin-top:20px;
+      width:100%;
+      background:var(--brand);
+      color:white;
+      border:none;
+      padding:12px;
+      border-radius:8px;
+      font-size:1rem;
+      cursor:pointer;
+      font-weight:600;
+      transition:background 0.3s,transform 0.2s;
+    }
+
+    button#processBtn:hover { background:var(--brand-dark); transform:translateY(-2px); }
+    button[disabled]{opacity:0.6;cursor:not-allowed;}
+
+    .status-box {
+      margin-top:18px;
+      padding:14px;
+      background:#f7f9fc;
+      border-radius:8px;
+      font-size:0.9rem;
+      border:1px solid #e0e7f0;
+    }
+
+    progress { width:100%; height:14px; margin-top:8px; display:none; }
+    footer { text-align:center; font-size:0.85rem; color:var(--muted); padding:14px; background:#f1f4f9; margin-top:auto; border-top:1px solid #e4e8ef; }
+    #toast {
+      position:fixed; bottom:20px; right:20px;
+      background:var(--brand); color:white;
+      padding:12px 18px; border-radius:8px; font-size:14px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      opacity:0; pointer-events:none;
+      transition:opacity 0.4s,transform 0.4s;
+      transform:translateY(20px);
+      z-index:999;
+    }
+    #toast.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="left">
+    <img src="IMG/TeamCA_Logo_Final.png" alt="Logo">
+    <h1>Harshitha Diagnostics Laboratory & Scanning Center — PDF Letterhead Tool</h1>
+  </div>
+  <div class="right toolbar">
+    <button class="ghost" onclick="location.href='dashboard.html'"><i class="fa fa-arrow-left"></i> Dashboard</button>
+    <button class="ghost logout-btn" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</button>
+  </div>
+</header>
+
+<div class="container">
+  <h2><i class="fa fa-upload"></i> Upload & Settings</h2>
+  <label for="pdfInput">Select PDFs</label>
+  <input id="pdfInput" type="file" accept="application/pdf" multiple>
+
+  <div id="pdfSettingsContainer"></div>
+
+  <button id="processBtn"><i class="fa fa-magic"></i> Add Letterhead & Download</button>
+
+  <div class="status-box">
+    <progress id="progress" value="0" max="100"></progress>
+    <div id="status"></div>
+  </div>
+</div>
+
+<footer>Developed by <strong>TeamCA DIGITAL SOLUTIONS</strong> • All Rights Reserved</footer>
+<div id="toast">✅ PDFs processed!</div>
+
+<!-- 🔽 KEEP EVERYTHING ABOVE AS-IS (NO CHANGE) -->
+
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+<script>
+/* ===================== EXISTING CODE (UNCHANGED) ===================== */
+function logout(){
+  if(confirm("⚠️ Are you sure you want to logout?")){
+    sessionStorage.clear();
+    window.location.replace("index.html");
+  }
+}
+
+const mmToPt = mm => mm * 2.8346456693;
+const pdfInput = document.getElementById('pdfInput');
+const pdfSettingsContainer = document.getElementById('pdfSettingsContainer');
+const processBtn = document.getElementById('processBtn');
+const status = document.getElementById('status');
+const progress = document.getElementById('progress');
+const toast = document.getElementById('toast');
+
+function setStatus(t){ status.textContent = t || ''; }
+function showToast(m){ toast.textContent=m; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),3000); }
+function fileToArrayBuffer(f){ return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsArrayBuffer(f);}); }
+function fileToImage(f){ return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=r.result;};r.onerror=rej;r.readAsDataURL(f);}); }
+function loadImage(u){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=u; }); }
+
+let defaultHeaderImg = null;
+let defaultFooterImg = null;
+let watermarkImg = null;
+let leftSideImg = null;
+
+async function loadDefaults(){
+  try{ defaultHeaderImg = await loadImage('IMG/HEADER-Metro.jpg'); }catch{}
+  try{ defaultFooterImg = await loadImage('IMG/FOOTER.jpg'); }catch{}
+  try{ watermarkImg = await loadImage('IMG/WATERMARK.jpg'); }catch{}
+  try{ leftSideImg = await loadImage('IMG/LEFTSIDE.jpg'); }catch{}
+}
+
+document.addEventListener("DOMContentLoaded", async()=>{
+  await loadDefaults();
+
+  pdfInput.addEventListener('change',()=>{
+    pdfSettingsContainer.innerHTML='';
+    Array.from(pdfInput.files).forEach(file=>{
+      const div=document.createElement('div');
+      div.className='pdf-settings';
+      div.innerHTML=`
+        <h3><i class="fa fa-file-pdf"></i> ${file.name}</h3>
+        <label>Header Image (optional): <input type="file" class="headerImage" accept="image/*"></label>
+        <label>Footer Image (optional): <input type="file" class="footerImage" accept="image/*"></label>
+      `;
+      pdfSettingsContainer.appendChild(div);
+    });
+  });
+
+  processBtn.addEventListener('click', async()=>{
+    if(!pdfInput.files.length) return alert('Please select at least one PDF.');
+    processBtn.disabled=true;
+    progress.style.display='block';
+
+    const files=Array.from(pdfInput.files);
+    for(let p=0;p<files.length;p++){
+      const file=files[p];
+      const setDiv=pdfSettingsContainer.children[p];
+      const headerFile=setDiv.querySelector('.headerImage').files[0];
+      const footerFile=setDiv.querySelector('.footerImage').files[0];
+      const headerImg = headerFile ? await fileToImage(headerFile) : defaultHeaderImg;
+      const footerImg = footerFile ? await fileToImage(footerFile) : defaultFooterImg;
+
+      const pdfBytes=await fileToArrayBuffer(file);
+      const pdfDoc=await PDFLib.PDFDocument.load(pdfBytes);
+      const total=pdfDoc.getPageCount();
+      progress.max=total;
+
+      for(let i=0;i<total;i++){
+        const page=pdfDoc.getPage(i);
+
+        if(leftSideImg){
+          await drawLeftSide(leftSideImg, page, pdfDoc);
+        }
+
+        if(headerImg) await drawOverlay(headerImg, page, pdfDoc, 'top');
+        if(footerImg) await drawOverlay(footerImg, page, pdfDoc, 'bottom');
+
+        if(watermarkImg){
+          await drawWatermark(watermarkImg, page, pdfDoc);
+        }
+
+        /* ===================== BLACK LINE OVER GREEN (NEW) ===================== */
+        drawBlackSeparatorLine(page);
+      }
+
+      const out=await pdfDoc.save();
+      const blob=new Blob([out],{type:'application/pdf'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=file.name.replace(/\.pdf$/i,'')+'_letterhead.pdf';
+      a.click();
+    }
+
+    showToast('✅ PDFs processed successfully!');
+    processBtn.disabled=false;
+    progress.style.display='none';
+    setStatus('');
+    pdfSettingsContainer.innerHTML='';
+    pdfInput.value='';
+  });
+});
+
+/* ===================== IMAGE ENGINE (UNCHANGED) ===================== */
+function drawImageToDataUrl(img, width, height, opacity = 1) {
+  const scale = 3;
+  const canvas = document.createElement('canvas');
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.globalAlpha = opacity;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, width, height);
+  return canvas.toDataURL('image/jpg');
+}
+
+async function drawOverlay(img, page, pdfDoc, place) {
+  const { width: pageW, height: pageH } = page.getSize();
+  const headerHeight = mmToPt(37);
+  const footerHeight = mmToPt(40);
+
+  const imgRatio = img.width / img.height;
+  let drawH = place === 'top' ? headerHeight : footerHeight;
+  let drawW = drawH * imgRatio;
+  if(drawW > pageW){ drawW = pageW; drawH = drawW / imgRatio; }
+
+  const x = (pageW - drawW) / 2;
+  const y = place === 'top' ? pageH - drawH - mmToPt(-11) : mmToPt(0);
+
+  const dataUrl = drawImageToDataUrl(img, drawW, drawH, 1);
+  const bytes = await (await fetch(dataUrl)).arrayBuffer();
+  const embed = await pdfDoc.embedPng(bytes);
+  page.drawImage(embed, { x, y, width: drawW, height: drawH });
+}
+
+/* ===================== WATERMARK ===================== */
+async function drawWatermark(img, page, pdfDoc){
+  const { width, height } = page.getSize();
+  const wmWidth = width * 0.6;
+  const wmHeight = wmWidth * (img.height / img.width);
+
+  const x = (width - wmWidth) / 2;
+  const y = (height - wmHeight) / 2;
+
+  const dataUrl = drawImageToDataUrl(img, wmWidth, wmHeight, 0.08);
+  const bytes = await (await fetch(dataUrl)).arrayBuffer();
+  const embed = await pdfDoc.embedPng(bytes);
+  page.drawImage(embed, { x, y, width: wmWidth, height: wmHeight });
+}
+
+/* ===================== LEFT SIDE IMAGE ===================== */
+async function drawLeftSide(img, page, pdfDoc){
+  const { height } = page.getSize();
+  const sideWidth = mmToPt(4);
+
+  const dataUrl = drawImageToDataUrl(img, sideWidth, height, 1);
+  const bytes = await (await fetch(dataUrl)).arrayBuffer();
+  const embed = await pdfDoc.embedPng(bytes);
+
+  page.drawImage(embed,{
+    x: 0,
+    y: 0,
+    width: sideWidth,
+    height: height
+  });
+}
+
+/* ===================== BLACK LINE OVER GREEN (NEW) ===================== */
+function drawBlackSeparatorLine(page){
+  const { width, height } = page.getSize();
+
+  page.drawLine({
+    start: { x: mmToPt(0), y: height - mmToPt(48) },
+    end:   { x: width - mmToPt(-0), y: height - mmToPt(48) },
+    thickness: 2.5,
+    color: PDFLib.rgb(0, 0, 0) // PURE BLACK
+  });
+}
+</script>
+
+
+</body>
+</html>

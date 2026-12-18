@@ -12,10 +12,12 @@ import {
 import {
   Activity,
   Building2,
+  FileCheck2,
   FileText,
   FolderKanban,
   LayoutDashboard,
   Menu,
+  Palette,
   Settings,
   Users,
   X,
@@ -23,6 +25,8 @@ import {
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/letterhead", label: "Letterhead PDF Tool", icon: FileCheck2 },
+  { href: "/labs", label: "Labs & Letterheads", icon: Palette, roles: ["org:admin", "org:employee"] },
   { href: "/projects", label: "Projects & Tasks", icon: FolderKanban },
   { href: "/clients", label: "Clients", icon: Building2 },
   { href: "/employees", label: "Employees", icon: Users, roles: ["org:admin", "org:employee"] },
